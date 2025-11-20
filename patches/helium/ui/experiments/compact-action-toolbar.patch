@@ -164,8 +164,9 @@
 @@ -534,6 +537,26 @@ void ToolbarView::Init() {
  
    reload_->SetVisible(show_reload_button_.GetValue());
- 
-+  // Tab strip should be in the toolbar only when the CAT feature is enabled.
+
+  
+   // Tab strip should be in the toolbar only when the CAT feature is enabled.
 +  if (features::IsHeliumCatEnabled()) {
 +    auto tab_strip_region_view =
 +        std::make_unique<TabStripRegionView>(browser_view_);
@@ -256,13 +257,19 @@
    location_bar_->SetProperty(views::kMarginsKey,
                               gfx::Insets::VH(0, location_bar_margin));
  
-+  if (features::IsHeliumCatEnabled()) {
-+    location_bar_->SetPreferredSize(gfx::Size(kPreferredCompactWidth, 0));
-+    location_bar_->SetProperty(views::kMarginsKey,
-+                               gfx::Insets::TLBR(0, location_bar_margin, 0, 0));
-+  }
-+
-   if (extensions_container_) {
+  if (features::IsHeliumCatEnabled()) {
+    location_bar_->SetPreferredSize(gfx::Size(kPreferredCompactWidth, 0));
+    location_bar_->SetProperty(views::kMarginsKey,
+                               gfx::Insets::TLBR(0, location_bar_margin, 0, 0));
+    // Fix vertical alignment of tab titles in CAT UI
+    container_view_->SetBetweenChildSpacing(0);
+    container_view_->SetProperty(
+        views::kFlexBehaviorKey,
+        views::FlexSpecification(views::MinimumFlexSizeRule::kScaleToMinimum,
+                                 views::MaximumFlexSizeRule::kUnbounded));
+  }
+
+  if (extensions_container_) {
      const views::FlexSpecification extensions_flex_rule =
          views::FlexSpecification(
 --- a/chrome/browser/ui/views/toolbar/toolbar_view.h

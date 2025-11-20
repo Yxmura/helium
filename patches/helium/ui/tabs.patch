@@ -12,7 +12,7 @@
  constexpr int kChromeRefreshSeparatorHeight = 16;
  
  // The padding from the top of the tab to the content area.
- constexpr int kChromeRefreshTabVerticalPadding = 6;
+ constexpr int kChromeRefreshTabVerticalPadding = 4;
 -constexpr int kChromeRefreshTabHorizontalPadding = 8;
 +constexpr int kChromeRefreshTabHorizontalPadding = 2;
  
